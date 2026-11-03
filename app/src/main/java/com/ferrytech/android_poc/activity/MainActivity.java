@@ -2,6 +2,7 @@ package com.ferrytech.android_poc.activity;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.ferrytech.android_poc.Mvvm.IntentLauncher;
 import com.ferrytech.android_poc.R;
+import com.ferrytech.android_poc.activity.activity.MainActivity2;
 import com.ferrytech.android_poc.adapter.MyAdapter;
 import com.ferrytech.android_poc.model.AndroidModel;
 import com.ferrytech.android_poc.model.BaseAndroidModel;
@@ -27,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private MyAdapter adapter;
     private ArrayList<BaseAndroidModel> arrContacts = new ArrayList<>();
     private Context context;
+    private static final String TAG = "ACTIVITY_LIFECYCLE";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +51,8 @@ public class MainActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(context));
         recyclerView.setAdapter(adapter);
+
+        Log.d(TAG, "onCreate()");
     }
 
     private ArrayList<BaseAndroidModel> createContactList() {
@@ -79,6 +84,8 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("New Jetpack Compose Feature", NewFeatureActivity.class));
         arrayContacts.add(new AndroidModel("Flip Book Poc", FlipBookActivity.class));
         arrayContacts.add(new AndroidModel("WEBVIEW BRIDGE", WebViewActivity.class));
+        arrayContacts.add(new AndroidModel("ANDROID ACTIVITY LIFECYCLE", MainActivity2.class));
+
 
 
 
@@ -93,5 +100,45 @@ public class MainActivity extends AppCompatActivity {
         }));
 
         return arrayContacts;
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart()");
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume()");
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause()");
+
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop()");
+
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        Log.d(TAG, "onRestart()");
+
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy()");
+
     }
 }
