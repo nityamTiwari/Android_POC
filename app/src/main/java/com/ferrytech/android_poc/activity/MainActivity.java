@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.ferrytech.android_poc.Mvvm.IntentLauncher;
 import com.ferrytech.android_poc.R;
 import com.ferrytech.android_poc.activity.activity.MainActivity2;
+import com.ferrytech.android_poc.activity.activity.StateChangeActivity;
 import com.ferrytech.android_poc.adapter.MyAdapter;
 import com.ferrytech.android_poc.model.AndroidModel;
 import com.ferrytech.android_poc.model.BaseAndroidModel;
@@ -29,12 +30,14 @@ public class MainActivity extends AppCompatActivity {
     private MyAdapter adapter;
     private ArrayList<BaseAndroidModel> arrContacts = new ArrayList<>();
     private Context context;
+    private int counter =0;
     private static final String TAG = "ACTIVITY_LIFECYCLE";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        counter++;
 
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -85,6 +88,7 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("Flip Book Poc", FlipBookActivity.class));
         arrayContacts.add(new AndroidModel("WEBVIEW BRIDGE", WebViewActivity.class));
         arrayContacts.add(new AndroidModel("ANDROID ACTIVITY LIFECYCLE", MainActivity2.class));
+        arrayContacts.add(new AndroidModel("STATE CHANGE AND STATE RESTORATION", StateChangeActivity.class));
 
 
 
@@ -105,12 +109,15 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        counter++;
         Log.d(TAG, "onStart()");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        counter++;
+        Log.d(TAG, String.valueOf(counter));
         Log.d(TAG, "onResume()");
     }
 
