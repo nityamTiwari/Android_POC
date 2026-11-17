@@ -128,7 +128,8 @@
         <activity
             android:name=".activity.activity.MainActivity2"
             android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTask"/>
         <activity
             android:name=".activity.activity.DetailsActivity"
             android:exported="false"
@@ -137,6 +138,20 @@
             android:name=".activity.activity.StateChangeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.basckStackTask.MainBackActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.basckStackTask.FirstScreenActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTop"/>
+        <activity
+            android:name=".activity.basckStackTask.SecondActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTop"/>
     </application>
 
 </manifest>

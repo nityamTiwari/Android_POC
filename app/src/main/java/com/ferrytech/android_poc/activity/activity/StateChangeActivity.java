@@ -22,7 +22,7 @@ public class StateChangeActivity extends AppCompatActivity {
     Button btnCount;
     TextView tvCount;
 
-    private static String STATE_COUNT = "state_count";
+    private static final String STATE_COUNT = "state_count";
 
     int count;
     @Override

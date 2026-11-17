@@ -18,6 +18,7 @@ import com.ferrytech.android_poc.Mvvm.IntentLauncher;
 import com.ferrytech.android_poc.R;
 import com.ferrytech.android_poc.activity.activity.MainActivity2;
 import com.ferrytech.android_poc.activity.activity.StateChangeActivity;
+import com.ferrytech.android_poc.activity.basckStackTask.MainBackActivity;
 import com.ferrytech.android_poc.adapter.MyAdapter;
 import com.ferrytech.android_poc.model.AndroidModel;
 import com.ferrytech.android_poc.model.BaseAndroidModel;
@@ -87,8 +88,9 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("New Jetpack Compose Feature", NewFeatureActivity.class));
         arrayContacts.add(new AndroidModel("Flip Book Poc", FlipBookActivity.class));
         arrayContacts.add(new AndroidModel("WEBVIEW BRIDGE", WebViewActivity.class));
-        arrayContacts.add(new AndroidModel("ANDROID ACTIVITY LIFECYCLE", MainActivity2.class));
+        arrayContacts.add(new AndroidModel("ANDROID ACTIVITY LIFECYCLE & INTENT", MainActivity2.class));
         arrayContacts.add(new AndroidModel("STATE CHANGE AND STATE RESTORATION", StateChangeActivity.class));
+        arrayContacts.add(new AndroidModel("BACK STACK & TASK", MainBackActivity.class));
 
 
 
