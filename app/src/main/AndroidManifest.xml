@@ -139,16 +139,16 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.basckStackTask.MainBackActivity"
+            android:name=".activity.backStackTask.MainBackActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity.basckStackTask.FirstScreenActivity"
+            android:name=".activity.backStackTask.FirstScreenActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTop"/>
         <activity
-            android:name=".activity.basckStackTask.SecondActivity"
+            android:name=".activity.backStackTask.SecondActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTop"/>

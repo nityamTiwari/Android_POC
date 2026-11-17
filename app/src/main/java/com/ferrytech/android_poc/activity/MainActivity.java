@@ -18,7 +18,7 @@ import com.ferrytech.android_poc.Mvvm.IntentLauncher;
 import com.ferrytech.android_poc.R;
 import com.ferrytech.android_poc.activity.activity.MainActivity2;
 import com.ferrytech.android_poc.activity.activity.StateChangeActivity;
-import com.ferrytech.android_poc.activity.basckStackTask.MainBackActivity;
+import com.ferrytech.android_poc.activity.backStackTask.MainBackActivity;
 import com.ferrytech.android_poc.adapter.MyAdapter;
 import com.ferrytech.android_poc.model.AndroidModel;
 import com.ferrytech.android_poc.model.BaseAndroidModel;
