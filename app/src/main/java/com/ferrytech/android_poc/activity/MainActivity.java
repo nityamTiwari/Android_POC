@@ -16,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.ferrytech.android_poc.Mvvm.IntentLauncher;
 import com.ferrytech.android_poc.R;
+import com.ferrytech.android_poc.activity.ContentProvider.ContentProviderActivity;
 import com.ferrytech.android_poc.activity.IntentFilter.BroadCastRecieverActivity;
 import com.ferrytech.android_poc.activity.IntentFilter.IntentFilterActivity;
 import com.ferrytech.android_poc.activity.activity.MainActivity2;
@@ -95,6 +96,7 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("BACK STACK & TASK", MainBackActivity.class));
         arrayContacts.add(new AndroidModel("INTENT FILTER", IntentFilterActivity.class));
         arrayContacts.add(new AndroidModel("BROADCAST RECEIVER", BroadCastRecieverActivity.class));
+        arrayContacts.add(new AndroidModel("CONTENT PROVIDER", ContentProviderActivity.class));
 
 
 
