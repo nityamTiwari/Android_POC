@@ -19,6 +19,8 @@ import com.ferrytech.android_poc.R;
 import com.ferrytech.android_poc.activity.ContentProvider.ContentProviderActivity;
 import com.ferrytech.android_poc.activity.IntentFilter.BroadCastRecieverActivity;
 import com.ferrytech.android_poc.activity.IntentFilter.IntentFilterActivity;
+import com.ferrytech.android_poc.activity.Services.ServiceActivity;
+import com.ferrytech.android_poc.activity.activity.CustomActivity;
 import com.ferrytech.android_poc.activity.activity.MainActivity2;
 import com.ferrytech.android_poc.activity.activity.StateChangeActivity;
 import com.ferrytech.android_poc.activity.backStackTask.MainBackActivity;
@@ -91,12 +93,15 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("New Jetpack Compose Feature", NewFeatureActivity.class));
         arrayContacts.add(new AndroidModel("Flip Book Poc", FlipBookActivity.class));
         arrayContacts.add(new AndroidModel("WEBVIEW BRIDGE", WebViewActivity.class));
+        arrayContacts.add(new AndroidModel("WEBVIEW", SimpleWebViewActivity.class));
+        arrayContacts.add(new AndroidModel("CUSTOM ACTIVITY", CustomActivity.class));
         arrayContacts.add(new AndroidModel("ANDROID ACTIVITY LIFECYCLE & INTENT", MainActivity2.class));
         arrayContacts.add(new AndroidModel("STATE CHANGE AND STATE RESTORATION", StateChangeActivity.class));
         arrayContacts.add(new AndroidModel("BACK STACK & TASK", MainBackActivity.class));
         arrayContacts.add(new AndroidModel("INTENT FILTER", IntentFilterActivity.class));
         arrayContacts.add(new AndroidModel("BROADCAST RECEIVER", BroadCastRecieverActivity.class));
         arrayContacts.add(new AndroidModel("CONTENT PROVIDER", ContentProviderActivity.class));
+        arrayContacts.add(new AndroidModel("SERVICES", ServiceActivity.class));
 
 
 
