@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_gravity="center"
+    android:gravity="center"
+    android:orientation="vertical"
+    tools:context=".activity.Threading.ThreadActivity">
+
+    <Button
+        android:id="@+id/btnMainThread"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Run on Main Thread" />
+
+    <Button
+        android:id="@+id/btnCheckThread"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Check Current Thread" />
+
+    <TextView
+        android:id="@+id/tvThreadResult"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:text="Thread result will appear here"
+        android:padding="16dp" />
+
+</LinearLayout>

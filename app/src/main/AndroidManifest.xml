@@ -9,8 +9,8 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <uses-feature android:name="android.hardware.usb.host" />
 
@@ -192,7 +192,6 @@
             android:name=".activity.ContentProvider.ContentProviderActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name=".activity.Services.ServiceActivity"
             android:exported="false"
@@ -202,18 +201,22 @@
             android:name=".activity.Services.MyService"
             android:enabled="true"
             android:exported="false" />
-
         <service
             android:name=".activity.Services.MyBoundService"
             android:enabled="true"
-            android:exported="false"/>
+            android:exported="false" />
         <service
             android:name=".activity.Services.MyForegroundService"
             android:exported="false"
-            android:foregroundServiceType="dataSync"/>
+            android:foregroundServiceType="dataSync" />
         <service
             android:name=".activity.Services.MyBackgroundService"
             android:exported="false" />
+
+        <activity
+            android:name=".activity.Threading.ThreadActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -20,6 +20,7 @@ import com.ferrytech.android_poc.activity.ContentProvider.ContentProviderActivit
 import com.ferrytech.android_poc.activity.IntentFilter.BroadCastRecieverActivity;
 import com.ferrytech.android_poc.activity.IntentFilter.IntentFilterActivity;
 import com.ferrytech.android_poc.activity.Services.ServiceActivity;
+import com.ferrytech.android_poc.activity.Threading.ThreadActivity;
 import com.ferrytech.android_poc.activity.activity.CustomActivity;
 import com.ferrytech.android_poc.activity.activity.MainActivity2;
 import com.ferrytech.android_poc.activity.activity.StateChangeActivity;
@@ -102,6 +103,7 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("BROADCAST RECEIVER", BroadCastRecieverActivity.class));
         arrayContacts.add(new AndroidModel("CONTENT PROVIDER", ContentProviderActivity.class));
         arrayContacts.add(new AndroidModel("SERVICES", ServiceActivity.class));
+        arrayContacts.add(new AndroidModel("THREADING - UI & MAIN THREAD", ThreadActivity.class));
 
 
 
