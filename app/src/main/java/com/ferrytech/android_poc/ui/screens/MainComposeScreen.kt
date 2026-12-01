@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -21,6 +22,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -272,11 +274,112 @@ fun TopicList() {
 
     LazyColumn() {
         items(topics) { topic ->
-            Text(
-                text = topic,
-                color = Color.Red,
-                fontWeight = FontWeight(750)
-            )
+            TopicItem(topic)
+        }
+    }
+}
+
+@Composable
+fun TopicItem(topic :String){
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+    ) {
+        Text(
+            text = topic,
+            modifier =  Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Composable
+fun TopicLazyRow(){
+    val topics = listOf(
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Jetpack Compose",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider"
+    )
+
+
+    LazyRow(){
+        items(topics) {
+            topics ->
+            TopicItem(topics)
         }
     }
 }
