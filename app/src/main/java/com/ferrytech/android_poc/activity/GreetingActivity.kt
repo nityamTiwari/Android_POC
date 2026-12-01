@@ -14,7 +14,7 @@ class GreetingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent{
-            Greeting(name = "Android")
+            Greeting(name = "Nityam")
         }
     }
 }
