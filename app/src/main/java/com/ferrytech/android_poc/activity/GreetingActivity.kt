@@ -4,17 +4,19 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.ferrytech.android_poc.R
-import com.ferrytech.android_poc.ui.screens.Greeting
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.ui.Modifier
+import com.ferrytech.android_poc.ui.screens.TopicList
 
 class GreetingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent{
-            Greeting(name = "Nityam")
+            Box(modifier = Modifier.safeDrawingPadding()) {
+                TopicList()
+            }
         }
     }
 }

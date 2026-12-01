@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -21,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ferrytech.android_poc.R
@@ -132,14 +135,15 @@ fun Images(){
 @Preview(showBackground = true)
 @Composable
 fun IconsUI(){
-    Icon(
-        imageVector = Icons.Default.Home,
-        contentDescription = "Home"
-    )
-
+        Icon(
+            imageVector = Icons.Default.Home,
+            contentDescription = "Home"
+        )
+        Text(
+            text = "Hello Icon"
+            )
 }
 
-@Preview(showBackground = true)
 @Composable
 fun Btn(){
     Button(onClick = {
@@ -169,7 +173,6 @@ private fun Greet(){
     Text(text = "Hello Nityam")
 }
 
-@Preview
 @Composable
 fun ContactCard() {
     Row(
@@ -180,6 +183,100 @@ fun ContactCard() {
         Column(modifier = Modifier.padding(start = 16.dp)) {
             Text("Maya Chen")
             Text("Android developer")
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TopicList() {
+
+    val topics = listOf(
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Jetpack Compose",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider",
+        "Activity",
+        "Intent",
+        "Broadcast Receiver",
+        "Service",
+        "Content Provider"
+    )
+
+    LazyColumn() {
+        items(topics) { topic ->
+            Text(
+                text = topic,
+                color = Color.Red,
+                fontWeight = FontWeight(750)
+            )
         }
     }
 }
