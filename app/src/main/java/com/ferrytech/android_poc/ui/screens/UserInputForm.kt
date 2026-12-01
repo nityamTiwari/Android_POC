@@ -114,11 +114,13 @@ fun userInput(){
                 )
             )
 
+            var submittedInfo by remember { mutableStateOf("") }
+
             OutlinedButton(
                 onClick = {
-                    println("Submit")
+                    submittedInfo = "Submitted Profile:\nName: $name\nEmail: $email\nAbout Me: $aboutMe"
                 },
-                Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 colors = ButtonDefaults.outlinedButtonColors(
                     contentColor = Color.Blue,              // Sets text & icon color
                     containerColor = Color.White,           // Sets background color (default is Transparent)
@@ -130,13 +132,17 @@ fun userInput(){
                 Text(
                     text = "Submit",
                     fontWeight = FontWeight.Bold
-                )            }
+                )
+            }
 
-            Text(
-                text = "Hello, I am $name. $aboutMe",
-                color = Color.White
-            )
+            if (submittedInfo.isNotBlank()) {
+                Text(
+                    text = submittedInfo,
+                    color = Color.White,
+                    modifier = Modifier.padding(top = 16.dp),
+                    fontSize = 14.sp
+                )
+            }
         }
-
     }
 }
