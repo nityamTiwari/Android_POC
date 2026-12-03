@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.ferrytech.android_poc.ui.screens.ColorAnimation
 import com.ferrytech.android_poc.ui.screens.CoroutinesPOC
 import com.ferrytech.android_poc.ui.screens.CounterScreen
 import com.ferrytech.android_poc.ui.screens.CounterUI
@@ -18,6 +19,7 @@ import com.ferrytech.android_poc.ui.screens.DrawerExample
 import com.ferrytech.android_poc.ui.screens.HomeScreen
 import com.ferrytech.android_poc.ui.screens.Recomposition
 import com.ferrytech.android_poc.ui.screens.Recomposition2
+import com.ferrytech.android_poc.ui.screens.VisibilityAnimation
 import com.ferrytech.android_poc.ui.screens.userInput
 
 class GreetingActivity : AppCompatActivity() {
@@ -42,8 +44,10 @@ class GreetingActivity : AppCompatActivity() {
 //                    }
 //                }
 //                HomeScreen()
-                DrawerExample()
-                CoroutinesPOC()
+//                DrawerExample()
+//                CoroutinesPOC()
+                VisibilityAnimation()
+//                ColorAnimation()
             }
         }
     }

@@ -1,12 +1,25 @@
 package com.ferrytech.android_poc.ui.screens
 
 import android.util.Log
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateBounds
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
@@ -46,6 +59,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.select
 import kotlin.math.log
 
 @Preview(showBackground = true)
@@ -359,6 +373,8 @@ fun DrawerExample() {
                 "Welcome",
                 modifier = Modifier.padding(padding)
             )
+            VisibilityAnimation()
+            ColorAnimation()
         }
     }
 }
@@ -379,6 +395,57 @@ fun CoroutinesPOC(){
     ){
         Text("Start Task")
     }
+}
+
+@Composable
+fun VisibilityAnimation(){
+    var visible by remember {
+        mutableStateOf(false)
+    }
+
+    Column {
+        Button(
+            onClick = {
+                visible = !visible
+            }
+        ) {
+            Text("Toggle Visibility")
+        }
+
+        AnimatedVisibility(
+            visible = visible,
+            enter = fadeIn() + slideInVertically(),
+            exit = fadeOut() + slideOutHorizontally()
+        ){
+            Box(
+                modifier = Modifier
+                    .size(150.dp)
+                    .background(Color.Green)
+            )
+        }
+    }
+
+}
+
+@Composable
+fun ColorAnimation(){
+    var selected by remember{
+        mutableStateOf(false)
+    }
+
+    val color by animateColorAsState(
+        targetValue = if(selected) Color.Green else Color.Red,
+        label = "Color"
+        )
+
+    Box(
+        modifier = Modifier
+            .size(150.dp)
+            .background(color)
+            .clickable{
+                selected = !selected
+            }
+    )
 }
 
 
