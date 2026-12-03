@@ -220,6 +220,10 @@
         <activity
             android:name=".activity.GreetingActivity"
             android:exported="false" />
+        <activity
+            android:name=".activity.NavigationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
