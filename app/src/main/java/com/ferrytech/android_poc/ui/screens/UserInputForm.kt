@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -59,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ferrytech.android_poc.ui.viewmodel.ComposeViewModel
 import com.ferrytech.android_poc.ui.viewmodel.CounterViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.count
@@ -459,7 +462,7 @@ fun CounterPOC(
     val count by viewmodel.count.collectAsStateWithLifecycle()
     Column(
         modifier = Modifier.fillMaxWidth()
-            .fillMaxSize(),
+            .wrapContentHeight(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -484,3 +487,35 @@ fun CounterPOC(
 }
 
 
+@Composable
+fun StateFlowPoc(
+    viewmodel: ComposeViewModel = viewModel()
+){
+
+    val count by viewmodel.count.collectAsStateWithLifecycle()
+
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .wrapContentHeight(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(text = "Count : ${count.count}",
+            color = Color.Red,
+            fontSize = 30.sp)
+
+        Button(
+            onClick = {
+                viewmodel.increment()
+            }
+        ) {
+            Text("Increment")
+        }
+
+        Button(
+            onClick = {viewmodel.decrement()}
+        ) {
+            Text("Decrement")
+        }
+    }
+}

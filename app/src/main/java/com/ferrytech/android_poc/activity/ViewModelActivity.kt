@@ -4,32 +4,59 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.ferrytech.android_poc.R
-import com.ferrytech.android_poc.ui.screens.BottomSheetExample
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.ferrytech.android_poc.ui.screens.CounterPOC
-import com.ferrytech.android_poc.ui.screens.CounterScreen
+import com.ferrytech.android_poc.ui.screens.StateFlowPoc
 
 class ViewModelActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent{
+        setContent {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .safeDrawingPadding()
-            ){
-                CounterPOC()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = "COUNTER POC",
+                        fontSize = 18.sp,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    CounterPOC()
 
+                    Spacer(modifier = Modifier.height(40.dp))
+
+                    Text(
+                        text = "STATE-FLOW POC",
+                        fontSize = 18.sp,
+                        color = Color.DarkGray
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    StateFlowPoc()
+                }
             }
         }
     }
-
 }
