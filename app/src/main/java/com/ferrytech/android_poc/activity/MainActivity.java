@@ -106,6 +106,8 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("THREADING - UI & MAIN THREAD", ThreadActivity.class));
         arrayContacts.add(new AndroidModel("GREETING FROM COMPOSE", GreetingActivity.class));
         arrayContacts.add(new AndroidModel("NAVIGATION FROM COMPOSE", NavigationActivity.class));
+        arrayContacts.add(new AndroidModel("VIEWMODEL IN KOTLIN", ViewModelActivity.class));
+
 
 
 

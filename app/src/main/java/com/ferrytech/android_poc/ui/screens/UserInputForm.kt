@@ -57,6 +57,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ferrytech.android_poc.ui.viewmodel.CounterViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -309,7 +311,6 @@ fun BottomSheetExample(){
     }
 }
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DrawerExample() {
@@ -446,6 +447,37 @@ fun ColorAnimation(){
                 selected = !selected
             }
     )
+}
+
+@Composable
+fun CounterPOC(
+    viewmodel : CounterViewModel = viewModel()
+){
+
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+       Text(text = "Count : ${viewmodel.count}",
+           color = Color.Red,
+           fontSize = 30.sp)
+
+        Button(
+            onClick = {
+                viewmodel.increment()
+            }
+        ) {
+            Text("Increment")
+        }
+
+        Button(
+            onClick = {viewmodel.decrement()}
+        ) {
+            Text("Decrement")
+        }
+    }
 }
 
 
