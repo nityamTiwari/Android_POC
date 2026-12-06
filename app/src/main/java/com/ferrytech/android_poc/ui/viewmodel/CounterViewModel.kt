@@ -5,19 +5,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class CounterViewModel : ViewModel() {
 
     private val TAG = "MY_VIEWMODEL"
-    var count by mutableIntStateOf(0)
-        private set
+//    var count by mutableIntStateOf(0)
+//        private set
 
+    private  val _count = MutableStateFlow(0)
+    val count: StateFlow<Int> = _count.asStateFlow()
     fun increment(){
-        count++
+      _count.value++
     }
     fun decrement(){
-        if(count > 0){
-            count--
+        if(_count.value > 0){
+           _count.value--
         }
     }
 

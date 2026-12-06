@@ -57,9 +57,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ferrytech.android_poc.ui.viewmodel.CounterViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.count
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlin.math.log
@@ -454,13 +456,14 @@ fun CounterPOC(
     viewmodel : CounterViewModel = viewModel()
 ){
 
+    val count by viewmodel.count.collectAsStateWithLifecycle()
     Column(
         modifier = Modifier.fillMaxWidth()
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-       Text(text = "Count : ${viewmodel.count}",
+       Text(text = "Count : $count",
            color = Color.Red,
            fontSize = 30.sp)
 
