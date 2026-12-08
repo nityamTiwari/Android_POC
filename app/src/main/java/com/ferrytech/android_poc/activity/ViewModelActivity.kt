@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ferrytech.android_poc.ui.screens.CounterPOC
 import com.ferrytech.android_poc.ui.screens.StateFlowPoc
+import com.ferrytech.android_poc.ui.view.AttendanceScreen
 
 class ViewModelActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +56,9 @@ class ViewModelActivity : AppCompatActivity() {
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     StateFlowPoc()
+
+                    Spacer(modifier = Modifier.height(4.dp))
+                    AttendanceScreen()
                 }
             }
         }
