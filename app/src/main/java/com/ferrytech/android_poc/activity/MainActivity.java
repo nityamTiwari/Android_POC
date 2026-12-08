@@ -108,6 +108,7 @@ public class MainActivity extends AppCompatActivity {
         arrayContacts.add(new AndroidModel("NAVIGATION FROM COMPOSE", NavigationActivity.class));
         arrayContacts.add(new AndroidModel("VIEWMODEL & STATE-FLOW", ViewModelActivity.class));
         arrayContacts.add(new AndroidModel("COROUTINES", CoroutineActivity.class));
+        arrayContacts.add(new AndroidModel("JETPACK COMPOSE HUB", ComposeHubActivity.class));
 
 
 
