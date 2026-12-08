@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -17,10 +15,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ferrytech.android_poc.ui.viewmodel.AttendanceViewModel
 
-    @Composable
-    fun AttendanceScreen(
-        viewModel: AttendanceViewModel = viewModel()
-    ) {
+@Composable
+fun AttendanceScreen(
+    viewModel: AttendanceViewModel = viewModel()
+) {
         val state by viewModel.uiState.collectAsStateWithLifecycle()
 
         LaunchedEffect(Unit) {
@@ -42,8 +40,13 @@ import com.ferrytech.android_poc.ui.viewmodel.AttendanceViewModel
             // Attendance History
             Text("Attendance History")
 
-            state.attendanceList.forEach { attendance ->
-                Text("${attendance.date} - ${attendance.status}")
+            LazyColumn() {
+                items(state.attendanceList){
+                    attendance ->
+                    Text(text = "${attendance.date} ---> ${attendance.status}")
+
+                }
             }
+
         }
     }
