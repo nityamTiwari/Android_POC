@@ -5,3 +5,8 @@ data class Attendance(
     var date: String,
     val status: String
 )
+
+data class CalculateWorkingHours(
+    val employeeId: Int,
+    val workingMinutes: String
+)

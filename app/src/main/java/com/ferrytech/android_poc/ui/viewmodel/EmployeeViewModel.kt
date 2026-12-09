@@ -1,7 +1,7 @@
 package com.ferrytech.android_poc.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
-import com.ferrytech.android_poc.ui.model.EmployeeUIState
+import com.ferrytech.android_poc.ui.data.EmployeeUIState
 import com.ferrytech.android_poc.ui.repository.EmployeeRepository
 import com.ferrytech.android_poc.ui.repository.FakeEmployeeRepository
 import kotlinx.coroutines.flow.MutableStateFlow

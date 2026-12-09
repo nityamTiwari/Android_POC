@@ -1,4 +1,4 @@
-package com.ferrytech.android_poc.ui.screens
+package com.ferrytech.android_poc.ui.view
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ferrytech.android_poc.ui.viewmodel.DispatcherViewModel
 
@@ -16,6 +18,8 @@ import com.ferrytech.android_poc.ui.viewmodel.DispatcherViewModel
 fun DispatcherScreen(
     viewModel : DispatcherViewModel = viewModel()
 ) {
+
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
         modifier =  Modifier.fillMaxSize(),
@@ -28,6 +32,20 @@ fun DispatcherScreen(
             }
         ) {
             Text("Test Dispatchers")
+        }
+        Button(
+            onClick = {
+                viewModel.testSwitchDispatcher()
+            }
+        ) {
+            Text("Test Switching Dispatcher")
+        }
+        Button(
+            onClick = {
+                viewModel.getTotalAttendance()
+            }
+        ) {
+            Text("Test load Data")
         }
     }
 }

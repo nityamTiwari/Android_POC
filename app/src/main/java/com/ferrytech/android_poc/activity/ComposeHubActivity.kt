@@ -37,7 +37,7 @@ import androidx.navigation.compose.rememberNavController
 import com.ferrytech.android_poc.navigation.AppNavigation
 import com.ferrytech.android_poc.ui.screens.CoroutineScreen
 import com.ferrytech.android_poc.ui.screens.CounterPOC
-import com.ferrytech.android_poc.ui.screens.DispatcherScreen
+import com.ferrytech.android_poc.ui.view.DispatcherScreen
 import com.ferrytech.android_poc.ui.screens.StateFlowPoc
 import com.ferrytech.android_poc.ui.view.AttendanceScreen
 import com.ferrytech.android_poc.ui.view.EmployeeScreen
