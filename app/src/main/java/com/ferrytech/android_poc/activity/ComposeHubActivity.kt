@@ -37,6 +37,7 @@ import androidx.navigation.compose.rememberNavController
 import com.ferrytech.android_poc.navigation.AppNavigation
 import com.ferrytech.android_poc.ui.screens.CoroutineScreen
 import com.ferrytech.android_poc.ui.screens.CounterPOC
+import com.ferrytech.android_poc.ui.screens.DispatcherScreen
 import com.ferrytech.android_poc.ui.screens.StateFlowPoc
 import com.ferrytech.android_poc.ui.view.AttendanceScreen
 import com.ferrytech.android_poc.ui.view.EmployeeScreen
@@ -162,6 +163,25 @@ class ComposeHubActivity : ComponentActivity() {
                             }
                         }
                     }
+                    composable("dispatcher") {
+                        Scaffold(
+                            topBar = {
+                                TopAppBar(
+                                    title = { Text("Dispatcher POC") },
+                                    navigationIcon = {
+                                        Button(onClick = { navController.popBackStack() }) {
+                                            Text("Back")
+                                        }
+                                    }
+                                )
+                            }
+                        ) { padding ->
+                            Box(modifier = Modifier.padding(padding)) {
+                                DispatcherScreen()
+                            }
+                        }
+                    }
+
                 }
             }
         }
@@ -177,8 +197,9 @@ fun ComposeHubMenuScreen(
     val pocs = listOf(
         ComposePocItem("Navigation POC", "navigation", "Multi-screen navigation with NavHost"),
         ComposePocItem("ViewModel & StateFlow POC", "viewmodel_stateflow", "State management with ViewModel, StateFlow & LazyLists"),
+        ComposePocItem("Counter POC", "counter", "mutableStateOf, remember, counter viewmodel"),
         ComposePocItem("Coroutines POC", "coroutines", "Background jobs, launch and cancellation"),
-        ComposePocItem("Counter POC", "counter", "mutableStateOf, remember, counter viewmodel")
+        ComposePocItem("Dispatcher POC", "dispatcher", "Coroutine dispatcher control, IO, MAIN, DEFAULT, UnConfined")
     )
 
     Scaffold(
