@@ -199,7 +199,7 @@ fun ComposeHubMenuScreen(
         ComposePocItem("ViewModel & StateFlow POC", "viewmodel_stateflow", "State management with ViewModel, StateFlow & LazyLists"),
         ComposePocItem("Counter POC", "counter", "mutableStateOf, remember, counter viewmodel"),
         ComposePocItem("Coroutines POC", "coroutines", "Background jobs, launch and cancellation"),
-        ComposePocItem("Dispatcher POC", "dispatcher", "Coroutine dispatcher control, IO, MAIN, DEFAULT, UnConfined")
+        ComposePocItem("Dispatcher POC", "dispatcher", "Coroutine dispatcher control, IO, MAIN, DEFAULT, UnConfined, withContext, Structured Concurrency,Cancellation and exception Propagation")
     )
 
     Scaffold(

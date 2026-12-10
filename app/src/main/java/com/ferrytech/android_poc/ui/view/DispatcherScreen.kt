@@ -47,5 +47,47 @@ fun DispatcherScreen(
         ) {
             Text("Test load Data")
         }
+        Button(
+            onClick = {viewModel.loadDashboard()}
+        ) {
+            //parent child relation
+            Text("Test structured concurrency")
+        }
+        Button(
+            onClick = {viewModel.testPropagation()}
+        ) {
+            //parent child relation
+            Text("Test Cancellation Propagation")
+        }
+        Button(
+            onClick = {viewModel.testExceptionPropagation()}
+        ) {
+            Text("Exception Propagation")
+        }
+        Button(
+            onClick = {viewModel.testSupervisorScope()}
+        ) {
+            Text("Test Supervisor scope")
+        }
+        Button(
+            onClick = {viewModel.testChildCoroutineScope()}
+        ) {
+            Text("Test Child coroutineScope")
+        }
+        Button(
+            onClick = {viewModel.testExceptionHandler()}
+        ) {
+            Text("Test CoroutineExceptionHandler")
+        }
+        Button(
+            onClick = {viewModel.runTwoChildren()}
+        ) {
+            Text("Test different scope child")
+        }
+        Button(
+            onClick = {viewModel.testRaceCondition()}
+        ) {
+            Text("Test Race Condition")
+        }
     }
 }
