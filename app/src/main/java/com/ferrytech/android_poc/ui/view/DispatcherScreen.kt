@@ -3,6 +3,9 @@ package com.ferrytech.android_poc.ui.view
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,7 +25,7 @@ fun DispatcherScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
-        modifier =  Modifier.fillMaxSize(),
+        modifier =  Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -88,6 +91,45 @@ fun DispatcherScreen(
             onClick = {viewModel.testRaceCondition()}
         ) {
             Text("Test Race Condition")
+        }
+        Button(
+            onClick = {viewModel.testAsyncBuilder()}
+        ) {
+            Text("Test Async Builder")
+        }
+        Button(
+            onClick = {viewModel.testJoinAwait()}
+        ) {
+            Text("Test Join & Await")
+        }
+        Button(
+            onClick = {viewModel.testSequentialExecution()}
+        ) {
+            Text("Test Sequential Execution")
+        }
+        Button(
+            onClick = {viewModel.testParalledExecution()}
+        ) {
+            Text("Test Parallel Execution")
+        }
+        Button(
+            onClick = {
+                if(viewModel.isRunning) {
+                    viewModel.cancelJob()
+                }else{
+                    viewModel.testCancellation()
+                }}
+
+        ) {
+            Text(text = if (viewModel.isRunning) "Stop Coroutine" else "Start Coroutine")
+        }
+        Button(
+            onClick = {
+                viewModel.testTimeOut()
+            }
+
+        ) {
+            Text("Test time out")
         }
     }
 }
